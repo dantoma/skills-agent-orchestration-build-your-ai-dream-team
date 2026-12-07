@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "name": "Authentication Service",
+      "owner": "Platform Team",
+      "status": "active",
+      "recentActivity": "Merged OAuth2 flow refactor, 3 days ago",
+      "priority": "critical",
+      "summary": "Central authentication and SSO module handling user identity across all services"
+    },
+    {
+      "name": "API Gateway",
+      "owner": "Infrastructure",
+      "status": "active",
+      "recentActivity": "Deployed rate limiting updates, 1 day ago",
+      "priority": "high",
+      "summary": "Microservices reverse proxy and API gateway with rate limiting, authentication, and routing"
+    },
+    {
+      "name": "Data Pipeline ETL",
+      "owner": "Analytics Team",
+      "status": "at-risk",
+      "recentActivity": "Performance regression discovered, needs investigation",
+      "priority": "high",
+      "summary": "Batch data processing pipeline that extracts, transforms, and loads warehouse data nightly"
+    },
+    {
+      "name": "Mobile App v3",
+      "owner": "Mobile Team",
+      "status": "active",
+      "recentActivity": "Beta testing with 500 users, feedback being collected",
+      "priority": "medium",
+      "summary": "Cross-platform mobile application providing on-the-go access to core platform features"
+    },
+    {
+      "name": "Legacy Database Migration",
+      "owner": "Database Team",
+      "status": "blocked",
+      "recentActivity": "Waiting on stakeholder approval for cutover plan",
+      "priority": "medium",
+      "summary": "Long-running migration project moving data from legacy Oracle DB to PostgreSQL"
+    },
+    {
+      "name": "Documentation Site",
+      "owner": "Developer Relations",
+      "status": "completed",
+      "recentActivity": "Published API v2.0 docs, 2 weeks ago",
+      "priority": "low",
+      "summary": "Public-facing documentation site with API guides, tutorials, and SDK references"
+    },
+    {
+      "name": "Monitoring & Observability",
+      "owner": "DevOps",
+      "status": "active",
+      "recentActivity": "Upgraded to new metrics collector, deployed to staging",
+      "priority": "critical",
+      "summary": "Centralized monitoring, logging, and tracing infrastructure for all production services"
+    }
+  ]
+}

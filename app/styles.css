@@ -1,0 +1,666 @@
+/* ========================================
+   Project Pulse Dashboard Styles
+   ======================================== */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Dashboard Container
+   ======================================== */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 1rem;
+  background-color: #f8f9fa;
+}
+
+@media (min-width: 768px) {
+  .dashboard {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard {
+    padding: 2.5rem;
+  }
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+
+.dashboard-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-subtitle {
+  font-size: 0.95rem;
+  color: #718096;
+  font-weight: 400;
+}
+
+/* ========================================
+   Project Grid Container
+   ======================================== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+/* Mobile: single column */
+@media (min-width: 480px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Tablet: two columns */
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Desktop: three columns */
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+/* Large desktop: auto-fit */
+@media (min-width: 1440px) {
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* ========================================
+   Project Card
+   ======================================== */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease-in-out;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+.project-card:focus-within {
+  outline: 2px solid #3182ce;
+  outline-offset: -2px;
+}
+
+/* Card Status Bar (Left Border) */
+.project-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #cbd5e0;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Status Colors - Applied via data-status attribute */
+.project-card[data-status='active']::before {
+  background-color: #48bb78;
+}
+
+.project-card[data-status='at-risk']::before {
+  background-color: #ed8936;
+}
+
+.project-card[data-status='blocked']::before {
+  background-color: #f56565;
+}
+
+.project-card[data-status='completed']::before {
+  background-color: #4299e1;
+}
+
+/* Card Content Area */
+.project-card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  flex: 1;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .project-card-content {
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
+}
+
+/* ========================================
+   Project Card Fields (BEM Naming)
+   ======================================== */
+
+/* Project Name */
+.project-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a202c;
+  word-break: break-word;
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+}
+
+/* Project Owner */
+.project-card__owner {
+  font-size: 0.85rem;
+  color: #718096;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-card__owner::before {
+  content: '👤';
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+/* Project Summary */
+.project-card__summary {
+  font-size: 0.9rem;
+  color: #4a5568;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #edf2f7;
+  flex: 1;
+}
+
+/* Recent Activity */
+.project-card__activity {
+  font-size: 0.8rem;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.project-card__activity::before {
+  content: '📅';
+  display: inline-block;
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   Status Badge
+   ======================================== */
+
+.project-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  width: fit-content;
+  transition: all 0.2s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__status {
+    transition: none;
+  }
+}
+
+/* Status Badge Indicators (Icon + Label) */
+.project-card__status::before {
+  content: attr(data-status-label);
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Active Status */
+.project-card[data-status='active'] .project-card__status {
+  background-color: #c6f6d5;
+  color: #22543d;
+  border: 1px solid #9ae6b4;
+}
+
+.project-card[data-status='active'] .project-card__status::before {
+  background-color: #48bb78;
+}
+
+/* At-Risk Status */
+.project-card[data-status='at-risk'] .project-card__status {
+  background-color: #feebc8;
+  color: #7c2d12;
+  border: 1px solid #fbd38d;
+}
+
+.project-card[data-status='at-risk'] .project-card__status::before {
+  background-color: #ed8936;
+}
+
+/* Blocked Status */
+.project-card[data-status='blocked'] .project-card__status {
+  background-color: #fed7d7;
+  color: #742a2a;
+  border: 1px solid #fc8181;
+}
+
+.project-card[data-status='blocked'] .project-card__status::before {
+  background-color: #f56565;
+}
+
+/* Completed Status */
+.project-card[data-status='completed'] .project-card__status {
+  background-color: #bee3f8;
+  color: #2c5282;
+  border: 1px solid #90cdf4;
+}
+
+.project-card[data-status='completed'] .project-card__status::before {
+  background-color: #4299e1;
+}
+
+/* ========================================
+   Priority Badge
+   ======================================== */
+
+.project-card__priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__priority {
+    transition: none;
+  }
+}
+
+/* Priority Indicator Dot */
+.project-card__priority::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Low Priority */
+.project-card[data-priority='low'] .project-card__priority {
+  background-color: #edf2f7;
+  color: #2d3748;
+  border-color: #cbd5e0;
+}
+
+.project-card[data-priority='low'] .project-card__priority::before {
+  background-color: #718096;
+}
+
+/* Medium Priority */
+.project-card[data-priority='medium'] .project-card__priority {
+  background-color: #fef3c7;
+  color: #78350f;
+  border-color: #fcd34d;
+}
+
+.project-card[data-priority='medium'] .project-card__priority::before {
+  background-color: #d97706;
+}
+
+/* High Priority */
+.project-card[data-priority='high'] .project-card__priority {
+  background-color: #fecaca;
+  color: #7f1d1d;
+  border-color: #fca5a5;
+}
+
+.project-card[data-priority='high'] .project-card__priority::before {
+  background-color: #dc2626;
+}
+
+/* Critical Priority */
+.project-card[data-priority='critical'] .project-card__priority {
+  background-color: #e9d5ff;
+  color: #581c87;
+  border-color: #d8b4fe;
+}
+
+.project-card[data-priority='critical'] .project-card__priority::before {
+  background-color: #a855f7;
+}
+
+/* ========================================
+   Card Footer (Badges Container)
+   ======================================== */
+
+.project-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: #f7fafc;
+  border-top: 1px solid #edf2f7;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .project-card-footer {
+    padding: 1.25rem 1.75rem;
+    gap: 1rem;
+  }
+}
+
+/* Badge Container */
+.project-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* ========================================
+   Keyboard Navigation & Accessibility
+   ======================================== */
+
+.project-card:focus-visible {
+  outline: 2px solid #3182ce;
+  outline-offset: 0;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.project-card__name:focus-visible,
+.project-card__status:focus-visible,
+.project-card__priority:focus-visible {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Skip Navigation Link (Optional) */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #3182ce;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0.375rem;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+/* Text Truncation */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Empty State */
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #718096;
+  text-align: center;
+}
+
+.dashboard-empty__icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.dashboard-empty__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-empty__description {
+  font-size: 0.95rem;
+  color: #718096;
+  max-width: 400px;
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  body {
+    background-color: white;
+  }
+
+  .dashboard {
+    padding: 0;
+    background-color: white;
+  }
+
+  .project-card {
+    page-break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+  }
+
+  .project-card:hover {
+    transform: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   Dark Mode Support (Optional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a202c;
+    color: #e2e8f0;
+  }
+
+  .dashboard {
+    background-color: #1a202c;
+  }
+
+  .dashboard-title {
+    color: #f7fafc;
+  }
+
+  .dashboard-subtitle {
+    color: #a0aec0;
+  }
+
+  .project-card {
+    background-color: #2d3748;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  .project-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .project-card__name {
+    color: #f7fafc;
+  }
+
+  .project-card__owner {
+    color: #cbd5e0;
+  }
+
+  .project-card__summary {
+    color: #cbd5e0;
+    border-top-color: #4a5568;
+  }
+
+  .project-card__activity {
+    color: #cbd5e0;
+  }
+
+  .project-card-footer {
+    background-color: #1a202c;
+    border-top-color: #4a5568;
+  }
+
+  .dashboard-empty__title {
+    color: #cbd5e0;
+  }
+
+  .dashboard-empty__description {
+    color: #a0aec0;
+  }
+
+  /* Dark mode status badges */
+  .project-card[data-status='active'] .project-card__status {
+    background-color: rgba(72, 187, 120, 0.15);
+    color: #9ae6b4;
+    border-color: rgba(72, 187, 120, 0.3);
+  }
+
+  .project-card[data-status='at-risk'] .project-card__status {
+    background-color: rgba(237, 137, 54, 0.15);
+    color: #fbd38d;
+    border-color: rgba(237, 137, 54, 0.3);
+  }
+
+  .project-card[data-status='blocked'] .project-card__status {
+    background-color: rgba(245, 101, 101, 0.15);
+    color: #fc8181;
+    border-color: rgba(245, 101, 101, 0.3);
+  }
+
+  .project-card[data-status='completed'] .project-card__status {
+    background-color: rgba(66, 153, 225, 0.15);
+    color: #90cdf4;
+    border-color: rgba(66, 153, 225, 0.3);
+  }
+
+  /* Dark mode priority badges */
+  .project-card[data-priority='low'] .project-card__priority {
+    background-color: rgba(113, 128, 150, 0.15);
+    color: #cbd5e0;
+    border-color: rgba(113, 128, 150, 0.3);
+  }
+
+  .project-card[data-priority='medium'] .project-card__priority {
+    background-color: rgba(217, 119, 6, 0.15);
+    color: #fcd34d;
+    border-color: rgba(217, 119, 6, 0.3);
+  }
+
+  .project-card[data-priority='high'] .project-card__priority {
+    background-color: rgba(220, 38, 38, 0.15);
+    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.3);
+  }
+
+  .project-card[data-priority='critical'] .project-card__priority {
+    background-color: rgba(168, 85, 247, 0.15);
+    color: #d8b4fe;
+    border-color: rgba(168, 85, 247, 0.3);
+  }
+}

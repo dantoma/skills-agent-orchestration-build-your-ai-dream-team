@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <h1>Project Pulse</h1>
+      <p>Quick overview of active projects, status, and priorities</p>
+    </header>
+
+    <div class="project-grid" id="projectGrid" role="region" aria-label="Project list">
+      <!-- Project cards will be rendered here by JavaScript -->
+    </div>
+
+    <div id="errorState" class="error-state" role="alert" aria-live="polite" style="display: none;">
+      <p id="errorMessage"></p>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Load and render project cards from project-data.json
+     */
+    async function loadAndRenderProjects() {
+      const projectGrid = document.getElementById('projectGrid');
+      const errorState = document.getElementById('errorState');
+      const errorMessage = document.getElementById('errorMessage');
+
+      try {
+        // Fetch the project data
+        const response = await fetch('./project-data.json');
+        if (!response.ok) {
+          throw new Error(`Failed to fetch project data: ${response.status} ${response.statusText}`);
+        }
+
+        const data = await response.json();
+
+        // Validate the top-level shape
+        if (!data || typeof data !== 'object') {
+          throw new Error('Invalid JSON structure: expected an object');
+        }
+
+        if (!Array.isArray(data.projects)) {
+          throw new Error('Invalid JSON structure: missing or invalid "projects" array at top level');
+        }
+
+        const projects = data.projects;
+
+        // Handle empty project list
+        if (projects.length === 0) {
+          errorState.style.display = 'block';
+          errorMessage.textContent = 'No projects found. Check that project-data.json contains valid project records.';
+          projectGrid.style.display = 'none';
+          return;
+        }
+
+        // Render each project card
+        projectGrid.innerHTML = '';
+        projects.forEach((project) => {
+          const card = createProjectCard(project);
+          projectGrid.appendChild(card);
+        });
+
+        // Hide error state if rendering succeeded
+        errorState.style.display = 'none';
+        projectGrid.style.display = '';
+
+      } catch (error) {
+        // Show clear, accessible error message
+        errorState.style.display = 'block';
+        errorMessage.textContent = `Unable to load projects: ${error.message}. Make sure the local server is running (Run Project Pulse Dashboard) and check the browser console for details.`;
+        projectGrid.style.display = 'none';
+        console.error('Project loading error:', error);
+      }
+    }
+
+    /**
+     * Create a single project card element
+     * @param {object} project - Project data object
+     * @returns {HTMLElement} - Rendered project card
+     */
+    function createProjectCard(project) {
+      const card = document.createElement('article');
+      card.className = 'project-card';
+      card.setAttribute('data-status', project.status || 'unknown');
+      card.setAttribute('data-priority', project.priority || 'unknown');
+
+      // Helper to safely render field values
+      const getFieldValue = (value) => {
+        return value && String(value).trim() ? String(value).trim() : 'Not provided';
+      };
+
+      card.innerHTML = `
+        <div class="project-card__name">${escapeHtml(getFieldValue(project.name))}</div>
+        <div class="project-card__owner">${escapeHtml(getFieldValue(project.owner))}</div>
+        <div class="project-card__status">${escapeHtml(getFieldValue(project.status))}</div>
+        <div class="project-card__activity">${escapeHtml(getFieldValue(project.recentActivity))}</div>
+        <div class="project-card__priority">${escapeHtml(getFieldValue(project.priority))}</div>
+        <div class="project-card__summary">${escapeHtml(getFieldValue(project.summary))}</div>
+      `;
+
+      return card;
+    }
+
+    /**
+     * Escape HTML special characters to prevent injection
+     * @param {string} text - Text to escape
+     * @returns {string} - Escaped text
+     */
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return String(text).replace(/[&<>"']/g, (char) => map[char]);
+    }
+
+    // Load and render projects when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadAndRenderProjects);
+    } else {
+      loadAndRenderProjects();
+    }
+  </script>
+</body>
+</html>
